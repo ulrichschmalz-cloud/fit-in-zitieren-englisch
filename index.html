@@ -1,1 +1,105 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit in … Quoting in English – Interactive Practice</title>
+<style>
+:root{--navy:#1F3A5F;--acc:#C0392B;--light:#EEF2F7;--ok:#2E7D4F;--bad:#B03A2E}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;background:#f6f8fb;color:#222;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--acc)}
+header h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:#fff;border-bottom:1px solid #dde3ec;position:sticky;top:0;z-index:2}
+nav a{padding:6px 10px;border-radius:6px;background:var(--light);color:var(--navy);text-decoration:none;font-weight:600;font-size:.95rem}
+main{max-width:820px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid #dde3ec;border-left:4px solid var(--navy);border-radius:8px;padding:14px 18px;margin:18px 0;scroll-margin-top:60px}
+h2{color:var(--navy);margin:.2rem 0 .4rem;font-size:1.25rem}
+.info{background:var(--light);padding:8px 12px;border-radius:6px;font-size:.95rem}
+.q{border-top:1px solid #e6e9ef;padding:10px 0}
+.q p{margin:.2rem 0 .5rem}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;padding:8px 10px;border:1px solid #c9d2df;border-radius:6px;background:#fff;font:inherit;cursor:pointer}
+.opts button:hover{background:#f3f6fa}
+.opts button.right{background:#E8F5EC;border-color:var(--ok)}
+.opts button.wrong{background:#FBEAE8;border-color:var(--bad)}
+input[type=text]{width:100%;padding:8px;border:1px solid #c9d2df;border-radius:6px;font:inherit}
+.check{margin-top:6px;padding:6px 12px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:inherit;cursor:pointer}
+.fb{margin-top:6px;font-size:.95rem}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{font-weight:700;color:var(--navy);margin-top:8px}
+footer{text-align:center;color:#777;font-size:.85rem;padding:20px}
+.reset{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+</style>
+</head>
+<body>
+<header><h1>Fit in … Quoting in English</h1><p>Interactive practice for the Kursstufe · instant feedback · nothing is saved</p></header>
+<nav><a href="#i1">1 References</a><a href="#i2">2 Integrating</a><a href="#i3">3 Changing &amp; punctuation</a><a href="#i4">4 Indirect quotation</a><a href="#i5">5 Works Cited</a></nav>
+<main id="app"></main>
+<footer>Ulrich Schmalz · Fit in … Quoting in English · Texts: Chopin (1894), Shakespeare, Lincoln (1863)</footer>
+<script>
+const T1='T1 = Chopin, “The Story of an Hour”; T2 = Shakespeare, Sonnet 18; T3 = Hamlet; T4 = Gettysburg Address (line numbers as in your workbook).';
+const DATA=[
+{id:'i1',title:'1 · References – where exactly is it?',info:'l. = line, ll. = lines, p. = page, st. = stanza, act.scene.line, time code hh:mm:ss, cf. for paraphrases. '+T1,q:[
+ {t:'mc',p:'You quote lines 6 and 7 of a text. Which reference is correct?',o:['(Z. 6–7)','(l. 6f.)','(ll. 6–7)','(line 6-7)'],a:2,e:'Several lines = ll. + exact range.'},
+ {t:'mc',p:'Novel, page 112, lines 3 to 5:',o:['(p. 112, ll. 3–5)','(S. 112, Z. 3–5)','(page 112 line 3-5)','(p. 112, l. 3ff.)'],a:0,e:'p. + comma + ll.'},
+ {t:'mc',p:'Hamlet, Act 3, Scene 1, line 56:',o:['(3/1/56)','(III.1.56)','(A. 3, Sz. 1, V. 56)','(l. 56)'],a:1,e:'act.scene.line – or (Act 3, Scene 1, l. 56).'},
+ {t:'mc',p:'A film scene from 1 h 05 min 10 s to 1 h 06 min:',o:['(min. 65)','(1:05–1:06)','(01:05:10–01:06:00)','(scene 12)'],a:2,e:'Full time code hh:mm:ss.'},
+ {t:'mc',p:'You render the content of lines 4–5 in your own words:',o:['(ll. 4–5)','(cf. ll. 4–5)','(vgl. Z. 4–5)','no reference needed'],a:1,e:'Paraphrase → cf. + reference.'},
+ {t:'gap',p:'Type the reference for one single line: line 2',acc:['(l. 2)','l. 2'],e:'(l. 2) – with a space after “l.”'}]},
+{id:'i2',title:'2 · Integrating direct quotations',info:'Embedded (best) · colon after a complete sentence · reporting verb. Always: claim → quotation → comment.',q:[
+ {t:'mc',p:'Which sentence integrates the quotation correctly?',o:['The speaker says the beloved “art more lovely” (l. 2).','The speaker claims that the beloved is “more lovely and more temperate” (l. 2).','“Thou art more lovely and more temperate” (l. 2). This is a compliment.'],a:1,e:'The quotation must fit the grammar of your sentence.'},
+ {t:'mc',p:'Technique? – The narrator stresses her uncertainty: “What was it? She did not know” (l. 7).',o:['embedded','colon','reporting verb'],a:1,e:'Complete sentence + colon + quotation.'},
+ {t:'mc',p:'Technique? – Her face reveals “repression and even a certain strength” (ll. 1–2).',o:['embedded','colon','reporting verb'],a:0,e:'The quotation is part of your own sentence.'},
+ {t:'mc',p:'Which is the best length for a quotation in an analysis?',o:['several complete sentences','as short as possible – the words that prove your point','always exactly one line'],a:1,e:'A word, a phrase, half a sentence.'},
+ {t:'mc',p:'What is missing? – “Rough winds do shake the darling buds of May” (l. 3).',o:['nothing','a claim before and a comment after the quotation','a German translation'],a:1,e:'Never let a quotation stand alone (“quote and run”).'}]},
+{id:'i3',title:'3 · Changing quotations and punctuation',info:'[…] omission · [ ] addition/adaptation · [sic] · ‘…’ inside “…” · / line break in verse · “…” (l. 2). – full stop after the reference.',q:[
+ {t:'mc',p:'Which version is punctuated correctly?',o:['… “young, with a fair, calm face.” (l. 1)','… “young, with a fair, calm face” (l. 1).','… „young, with a fair, calm face“ (l. 1).'],a:1,e:'Quotation marks – reference – full stop; English quotation marks.'},
+ {t:'mc',p:'You leave out words in the middle of a quotation. You write:',o:['(…)','[…]','---','nothing'],a:1,e:'Square brackets show that the change is yours.'},
+ {t:'mc',p:'Present tense analysis: the original says “She did not know”. You write: The woman “___ not know” (l. 7).',o:['[does]','(does)','does','did'],a:0,e:'Adaptations go in square brackets.'},
+ {t:'mc',p:'Two lines of a poem in running text:',o:['“Shall I compare thee to a summer’s day? Thou art more lovely …” (ll. 1–2)','“Shall I compare thee to a summer’s day? / Thou art more lovely …” (ll. 1–2)','“Shall I compare thee to a summer’s day? // Thou art more lovely …” (l. 1)'],a:1,e:'Slash with spaces = line break.'},
+ {t:'mc',p:'A question mark that belongs to the original …',o:['is moved after the reference','stays inside the quotation marks','is left out'],a:1,e:'“What was it?” (l. 7).'},
+ {t:'mc',p:'Quotation within a quotation (American usage):',o:['“The speaker calls it a “lease”.”','“The speaker calls it a ‘lease’.”','„The speaker calls it a ‚lease‘.“'],a:1,e:'Single marks inside double marks.'}]},
+{id:'i4',title:'4 · Indirect quotation',info:'Paraphrase = own words + cf. · Patchwriting (original words without quotation marks) = plagiarism · Analysis in the present tense → no backshift; past reporting verb → backshift.',q:[
+ {t:'mc',p:'Original: “a suspension of intelligent thought” (ll. 4–5). – Her look indicates a suspension of intelligent thought (cf. ll. 4–5).',o:['correct paraphrase','patchwriting (plagiarism)','correct direct quotation'],a:1,e:'The original wording is copied without quotation marks.'},
+ {t:'mc',p:'She seems unable to think clearly at that moment (cf. ll. 4–5).',o:['correct paraphrase','patchwriting (plagiarism)','correct direct quotation'],a:0,e:'Own words and structure + cf.'},
+ {t:'gap',p:'Analysis (no backshift): Hamlet asks ___ it is better to suffer or to fight. (one word)',acc:['whether','if'],e:'Indirect yes/no question: whether / if.'},
+ {t:'gap',p:'Analysis (no backshift): The narrator wonders what it ___. (one word)',acc:['is'],e:'Present tense, normal word order: what it is.'},
+ {t:'gap',p:'Backshift: Tom said, “I am working on my GFS.” → Tom said that he ___ working on his GFS.',acc:['was'],e:'am → was'},
+ {t:'gap',p:'Backshift: She asked, “Will you help me tomorrow?” → She asked if I ___ help her the next day.',acc:['would'],e:'will → would; tomorrow → the next day'},
+ {t:'gap',p:'Backshift: He said, “I have used too many quotations.” → He said that he ___ used too many quotations. (one word)',acc:['had'],e:'present perfect → past perfect'}]},
+{id:'i5',title:'5 · Works Cited (MLA 9)',info:'Author. Title of source. Title of container, other contributors, version, number, publisher, date, location. – alphabetical, hanging indent.',q:[
+ {t:'mc',p:'Which book entry is correct?',o:['Charles Dickens: A Tale of Two Cities, Penguin 2003.','Dickens, Charles. <i>A Tale of Two Cities</i>. Edited by Richard Maxwell, Penguin Classics, 2003.','Dickens, Charles (2003): A Tale of Two Cities. Penguin Classics.'],a:1,e:'Surname, first name. Title in italics. Contributors, publisher, date.'},
+ {t:'mc',p:'Which film entry is correct?',o:['<i>Gran Torino</i>. Directed by Clint Eastwood, Warner Bros., 2008.','Eastwood, Clint: Gran Torino (2008)','Gran Torino, Warner Bros., Clint Eastwood, 2008.'],a:0,e:'Title in italics, “Directed by”, studio, year.'},
+ {t:'mc',p:'For a web page without a publication date you should add …',o:['the time of day','“Accessed [date].”','your name'],a:1,e:'e.g. Accessed 8 Dec. 2026.'},
+ {t:'mc',p:'Correct order of the list: “Works Cited: A Quick Guide” – Dickens – Gran Torino',o:['Works – Dickens – Gran Torino','Dickens – Gran Torino – Works','Gran Torino – Dickens – Works'],a:1,e:'Alphabetical by the first word of the entry.'}]}
+];
+const norm=s=>s.toLowerCase().replace(/[“”„"‘’']/g,'').replace(/\s+/g,' ').trim();
+const app=document.getElementById('app');
+DATA.forEach(sec=>{
+  const S=document.createElement('section');S.id=sec.id;
+  S.innerHTML=`<h2>${sec.title}</h2><div class="info">${sec.info}</div>`;
+  const state={done:new Set(),ok:0};
+  const score=document.createElement('div');score.className='score';
+  const upd=()=>score.textContent=`Score: ${state.ok} / ${sec.q.length}`+(state.done.size===sec.q.length?(state.ok===sec.q.length?' – excellent!':' – check the hints and try again.'):'');
+  sec.q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';d.innerHTML=`<p><b>${i+1}.</b> ${q.p}</p>`;
+    const fb=document.createElement('div');fb.className='fb';
+    const finish=(good)=>{if(!state.done.has(i)){state.done.add(i);if(good)state.ok++;upd();}
+      fb.className='fb '+(good?'ok':'no');fb.innerHTML=(good?'✓ Correct. ':'✗ Not quite. ')+q.e;};
+    if(q.t==='mc'){const o=document.createElement('div');o.className='opts';
+      q.o.forEach((txt,j)=>{const b=document.createElement('button');b.innerHTML=txt;
+        b.onclick=()=>{[...o.children].forEach(c=>c.disabled=true);b.classList.add(j===q.a?'right':'wrong');o.children[q.a].classList.add('right');finish(j===q.a);};
+        o.appendChild(b);});d.appendChild(o);}
+    else{const inp=document.createElement('input');inp.type='text';inp.placeholder='Type your answer';
+      const b=document.createElement('button');b.className='check';b.textContent='Check';
+      const go=()=>{const good=q.acc.some(a=>norm(a)===norm(inp.value));finish(good);if(!good)fb.innerHTML+=' – Answer: '+q.acc[0];};
+      b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};d.append(inp,b);}
+    d.appendChild(fb);S.appendChild(d);});
+  const r=document.createElement('button');r.className='check reset';r.textContent='Start again';
+  r.onclick=()=>{location.hash='';location.reload();};
+  upd();S.append(score,r);app.appendChild(S);});
+if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView();}
+</script>
+</body>
+</html>
